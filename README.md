@@ -4,7 +4,7 @@ Interface web para participantes e organizadores. Produto da AuronForge para ges
 
 ## Estado atual
 
-Primeira entrega React/TypeScript: telas de cadastro, ativação e reenvio, integração pela API versionada e imagem local. Veja [Cadastro e ativação](docs/registration.md).
+Primeira entrega React/TypeScript: telas de cadastro, ativação e reenvio, integração pela API versionada e imagem local. Veja [Cadastro e ativação](docs/registration.md) e [Acesso e recuperação](docs/access.md).
 
 ## Responsabilidades previstas
 
