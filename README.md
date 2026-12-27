@@ -4,7 +4,7 @@ Interface web para participantes e organizadores. Produto da AuronForge para ges
 
 ## Estado atual
 
-Repositório privado iniciado do zero. Esta entrega contém apenas a base documental e as configurações de versionamento. A aplicação, a stack, os comandos de execução e os pipelines serão definidos e implementados em etapas posteriores.
+Primeira entrega React/TypeScript: telas de cadastro, ativação e reenvio, integração pela API versionada e imagem local. Veja [Cadastro e ativação](docs/registration.md).
 
 ## Responsabilidades previstas
 
@@ -32,7 +32,7 @@ cd turma-bolao-frontend
 git switch develop
 ```
 
-Ainda não há aplicação executável, dependências, testes automatizados ou deploy configurados. A escolha das tecnologias e da hospedagem faz parte da próxima etapa.
+Instale com npm ci. Execute npm run lint, npm run typecheck, npm run test:coverage e npm run build. A integração com a API usa o gateway do infra; não há publicação automática.
 
 ## Branches
 
