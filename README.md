@@ -13,7 +13,7 @@ Primeira entrega React/TypeScript: telas de cadastro, ativação e reenvio, inte
 - Oferecer interface responsiva, acessível e com tratamento de erros.
 - Manter testes de componentes e de integração da interface.
 
-As responsabilidades acima orientam a separação dos projetos; não representam funcionalidades já implementadas nem uma baseline funcional aprovada.
+As responsabilidades orientam o escopo do repositório. A entrega atual implementa somente cadastro, ativação e reenvio de ativação; as demais jornadas seguem no backlog.
 
 ## Repositórios da solução
 
@@ -42,4 +42,4 @@ Instale com npm ci. Execute npm run lint, npm run typecheck, npm run test:covera
 - `release/<versao>`: preparação de uma entrega, quando necessária.
 - `hotfix/<id>-<descricao>`: correções urgentes, quando necessárias.
 
-Nesta inicialização foram criadas apenas `main` e `develop`. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e [docs/README.md](docs/README.md).
+O fluxo usa merge commit em todos os PRs; trabalho novo parte de `develop` e atualiza o PR aberto da mesma história. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e [docs/README.md](docs/README.md).

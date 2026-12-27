@@ -4,6 +4,8 @@
 
 ### Adicionado
 
+- TB-US-001: Telas React/TypeScript de cadastro, ativação e reenvio, testes de interface e imagem privada.
+
 - Inicialização do repositório Turma Bolão do zero.
 - README com responsabilidades e referências aos quatro projetos.
 - Configurações básicas de Git e editor.
