@@ -4,7 +4,7 @@ Interface web para participantes e organizadores. Produto da AuronForge para ges
 
 ## Estado atual
 
-Repositório privado iniciado do zero. Esta entrega contém apenas a base documental e as configurações de versionamento. A aplicação, a stack, os comandos de execução e os pipelines serão definidos e implementados em etapas posteriores.
+Primeira entrega React/TypeScript: telas de cadastro, ativação e reenvio, integração pela API versionada e imagem local. Veja [Cadastro e ativação](docs/registration.md).
 
 ## Responsabilidades previstas
 
@@ -13,7 +13,7 @@ Repositório privado iniciado do zero. Esta entrega contém apenas a base docume
 - Oferecer interface responsiva, acessível e com tratamento de erros.
 - Manter testes de componentes e de integração da interface.
 
-As responsabilidades acima orientam a separação dos projetos; não representam funcionalidades já implementadas nem uma baseline funcional aprovada.
+As responsabilidades orientam o escopo do repositório. A entrega atual implementa somente cadastro, ativação e reenvio de ativação; as demais jornadas seguem no backlog.
 
 ## Repositórios da solução
 
@@ -32,7 +32,7 @@ cd turma-bolao-frontend
 git switch develop
 ```
 
-Ainda não há aplicação executável, dependências, testes automatizados ou deploy configurados. A escolha das tecnologias e da hospedagem faz parte da próxima etapa.
+Instale com npm ci. Execute npm run lint, npm run typecheck, npm run test:coverage e npm run build. A integração com a API usa o gateway do infra; não há publicação automática.
 
 ## Branches
 
@@ -42,4 +42,4 @@ Ainda não há aplicação executável, dependências, testes automatizados ou d
 - `release/<versao>`: preparação de uma entrega, quando necessária.
 - `hotfix/<id>-<descricao>`: correções urgentes, quando necessárias.
 
-Nesta inicialização foram criadas apenas `main` e `develop`. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e [docs/README.md](docs/README.md).
+O fluxo usa merge commit em todos os PRs; trabalho novo parte de `develop` e atualiza o PR aberto da mesma história. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e [docs/README.md](docs/README.md).
