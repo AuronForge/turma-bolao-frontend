@@ -4,6 +4,8 @@
 
 ### Adicionado
 
+- TB-US-002: login, sessão com limite absoluto/inatividade, logout e recuperação de acesso com testes.
+
 - TB-US-001: Telas React/TypeScript de cadastro, ativação e reenvio, testes de interface e imagem privada.
 
 - Inicialização do repositório Turma Bolão do zero.

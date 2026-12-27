@@ -4,4 +4,4 @@ Solução iniciada do zero, com repositórios separados de backend, frontend, in
 
 - [Cadastro e ativação — TB-US-001](registration.md): telas, API pela mesma origem, tratamento de erros e validação.
 
-Login e gestão de bolões pertencem às próximas histórias. A imagem local e o pipeline de qualidade não publicam ambientes.
+[Login, sessão e recuperação — TB-US-002](access.md) também estão implementados. Gestão de bolões pertence às próximas histórias. A imagem local e o pipeline de qualidade não publicam ambientes.

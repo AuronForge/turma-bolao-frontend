@@ -13,7 +13,7 @@ Primeira entrega React/TypeScript: telas de cadastro, ativação e reenvio, inte
 - Oferecer interface responsiva, acessível e com tratamento de erros.
 - Manter testes de componentes e de integração da interface.
 
-As responsabilidades orientam o escopo do repositório. A entrega atual implementa somente cadastro, ativação e reenvio de ativação; as demais jornadas seguem no backlog.
+As responsabilidades orientam o escopo do repositório. A entrega atual inclui cadastro/ativação e acesso/recuperação do organizador; as jornadas de bolões seguem no backlog.
 
 ## Repositórios da solução
 
