@@ -4,6 +4,8 @@
 
 ### Adicionado
 
+- TB-US-003: Meus bolões, configuração de rascunhos, histórico privado e recuperação de conflitos sem sobrescrita automática.
+
 - TB-US-002: login, sessão com limite absoluto/inatividade, logout e recuperação de acesso com testes.
 
 - TB-US-001: Telas React/TypeScript de cadastro, ativação e reenvio, testes de interface e imagem privada.
