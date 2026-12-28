@@ -12,6 +12,7 @@ type Field=typeof fields[number][0];
 type Form=Record<Field,string>;
 const labels=Object.fromEntries(fields.map(([k,v])=>[k,v]));
 const fixed=['modality','contestNumber','nickname','pricePerGameCents','sharingRule','maxGamesPerSubmission','paymentDeadline','pixKey','pixBeneficiary'];
+const editable=(key:Field,pool:Pool|null)=>!pool||pool.entryStatus==='DRAFT'||(!fixed.includes(key)&&(key!=='submissionDeadline'||(pool.entryStatus==='OPEN'&&Date.now()<Date.parse(String(pool.configuration.submissionDeadline)))));
 const modalities:Record<string,string>={MEGA_SENA:'Mega-Sena',LOTOFACIL:'Lotofácil',QUINA:'Quina'};
 const status:Record<Pool['entryStatus'],string>={DRAFT:'Rascunho',OPEN:'Aberto',CLOSED:'Envios encerrados'};
 const blank=()=>Object.fromEntries(fields.map(([k])=>[k,''])) as Form;
@@ -46,9 +47,9 @@ export function PoolsManager({csrf,onUnauthorized,onUsage}:{csrf:string;onUnauth
  }
  function loadList(append=false){void run(()=>domainRequest<Page<Summary>>('GET',append&&next?'?cursor='+encodeURIComponent(next):''),r=>{setItems(append?[...items,...r.data.items]:r.data.items);setNext(r.data.nextCursor);setScreen('list');setHistory(null);window.history.replaceState(null,'','/boloes');});}
  function show(p:Pool,etag:string|undefined,keepChanges=false){
-  const fresh=formFor(p.configuration),merged={...fresh};if(keepChanges)for(const [k] of fields)if(draft[k]!==baseline[k])merged[k]=draft[k];
+  const fresh=formFor(p.configuration),merged={...fresh};let blocked=false;if(keepChanges)for(const [k] of fields)if(draft[k]!==baseline[k]){if(editable(k,p))merged[k]=draft[k];else blocked=true;}
   setPool(p);setTag(etag);setBaseline(fresh);setDraft(merged);setConflict(false);setScreen('edit');setHistory(null);window.history.replaceState(null,'','/boloes/'+p.id);
-  if(keepChanges)setNotice('Versão atual carregada. Seus campos alterados foram mantidos; revise os dados antes de salvar.');
+  if(keepChanges)setNotice(blocked?'Versão atual carregada. Condições que ficaram bloqueadas foram recarregadas; revise suas demais alterações antes de salvar.':'Versão atual carregada. Seus campos alterados foram mantidos; revise os dados antes de salvar.');
  }
  function open(id:string,keepChanges=false){void run(()=>domainRequest<Pool>('GET','/'+id),r=>show(r.data,r.etag,keepChanges));}
  function start(){serial.current++;setBusy(false);setError('');setNotice('');setScreen('new');setPool(null);setTag(undefined);setDraft(blank());setBaseline(blank());setFieldErrors({});setConflict(false);setHistory(null);window.history.replaceState(null,'','/boloes/novo');}
@@ -70,7 +71,7 @@ export function PoolsManager({csrf,onUnauthorized,onUsage}:{csrf:string;onUnauth
    {pool&&<p className="status-pill">{status[pool.entryStatus]}</p>}{pool&&pool.entryStatus!=='DRAFT'&&<p className="notice">As condições fixadas na abertura estão bloqueadas. Descrição e instruções podem ser editadas com histórico.</p>}
    {conflict&&<div className="conflict"><p>Seus dados continuam no formulário. Recarregue a versão atual e revise as diferenças antes de salvar.</p><button className="button secondary" disabled={busy} onClick={()=>open(pool!.id,true)}>Recarregar versão atual</button></div>}
    <form className="pool-form" onSubmit={save}>{fields.map(([key,label,type])=>{
-    const locked=!!pool&&pool.entryStatus!=='DRAFT'&&(fixed.includes(key)||(key==='submissionDeadline'&&(pool.entryStatus==='CLOSED'||Date.now()>=Date.parse(String(pool.configuration.submissionDeadline)))));
+    const locked=!editable(key,pool);
     const common={id:'pool-'+key,name:key,value:draft[key],disabled:busy||locked,'aria-invalid':!!fieldErrors[key],onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>)=>setDraft(v=>({...v,[key]:e.target.value}))};
     return <div className={'pool-field '+(type==='textarea'?'wide':'')} key={key}><label htmlFor={common.id}>{label}</label>{type==='modality'||type==='sharing'?<select {...common}><option value="">Selecionar</option>{Object.entries(type==='modality'?modalities:{EQUAL_PER_PERSON:'Igual por pessoa confirmada',PROPORTIONAL_TO_PAID_GAMES:'Proporcional aos jogos pagos'}).map(([value,text])=><option value={value} key={value}>{text}</option>)}</select>:type==='textarea'?<textarea {...common} rows={3} maxLength={key==='description'?2000:4000}/>:<input {...common} type={type==='money'?'text':type} inputMode={type==='money'?'decimal':undefined} min={type==='number'?1:undefined} max={key==='maxGamesPerSubmission'?10:undefined} step={type==='number'?1:undefined} maxLength={key==='nickname'?120:key==='pixKey'?254:key==='pixBeneficiary'?120:key==='organizerWhatsApp'?32:undefined}/>}<small>{locked?'Fixo após a abertura.':key==='maxGamesPerSubmission'?'De 1 a 10 jogos por envio.':key==='pricePerGameCents'?'Exemplo: 12,50.':null}</small>{fieldErrors[key]&&<small className="field-error">{fieldErrors[key]}</small>}</div>;
    })}<div className="form-actions"><button className="button" disabled={busy||conflict||(screen==='edit'&&!dirty)}>{busy?'Salvando…':screen==='new'?'Criar rascunho':'Salvar alterações'}</button></div></form>

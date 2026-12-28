@@ -4,7 +4,7 @@ Rotas privadas /boloes, /boloes/novo e /boloes/{poolId}, acessíveis pelo link M
 
 O preço é apresentado em reais e enviado em centavos exatos usando inteiros, sem ponto flutuante. Datas são apresentadas no fuso do navegador e enviadas com offset/UTC. PATCH envia somente os campos alterados, evitando truncar datas não editadas.
 
-A gravação envia o ETag recebido em If-Match. Em 412/428, mantém o formulário e bloqueia a gravação até recarregar a versão atual. O recarregamento incorpora os campos atualizados por outra aba e preserva somente os campos alterados pela pessoa, exigindo revisão e nova confirmação; não repete automaticamente a escrita.
+A gravação envia o ETag recebido em If-Match. Em 412/428, mantém o formulário e bloqueia a gravação até recarregar a versão atual. O recarregamento incorpora os campos atualizados por outra aba e preserva somente os campos alterados pela pessoa que continuem editáveis. Condições que ficaram fixas após a abertura são recarregadas do servidor. Exige revisão e nova confirmação; não repete automaticamente a escrita.
 
 Campos fixos são bloqueados após abertura, inclusive prazo vencido/encerrado para prorrogação. Backend continua sendo a autoridade das regras. A abertura e a página pública são TB-US-004; esta história entrega a configuração e o histórico.
 
