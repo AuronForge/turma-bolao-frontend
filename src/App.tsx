@@ -1,8 +1,10 @@
 import {useEffect,useState,type FormEvent} from 'react';
 import {ApiError,post} from './api';
 import {AccessApp} from './AccessApp';
+import {PublicPoolPage} from './PublicPoolPage';
 const policy='De 8 a 64 caracteres, com pelo menos uma maiúscula, um número e um caractere especial.';
 export function App(){
+  if(window.location.pathname.startsWith('/bolao/'))return <PublicPoolPage/>;
   if(['/entrar','/conta','/recuperar','/redefinir'].includes(window.location.pathname)||window.location.pathname.startsWith('/boloes'))return <AccessApp/>;
   return <RegistrationApp/>;
 }

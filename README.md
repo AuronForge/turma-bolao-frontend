@@ -43,3 +43,13 @@ Instale com npm ci. Execute npm run lint, npm run typecheck, npm run test:covera
 - `hotfix/<id>-<descricao>`: correções urgentes, quando necessárias.
 
 O fluxo usa merge commit em todos os PRs; trabalho novo parte de `develop` e atualiza o PR aberto da mesma história. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e [docs/README.md](docs/README.md).
+
+## Abertura e página pública (TB-US-004)
+
+Em `/boloes/{id}`, salve e revise a configuração antes de confirmar a abertura. A API exige os campos obrigatórios e publica as condições. Após abrir, o link estável `/bolao/{publicCode}` pode ser copiado ou aberto em outra aba; se o clipboard não estiver disponível, o campo permite cópia manual.
+
+A página pública exibe modalidade/concurso, apelido, preço exato, rateio, limite, prazos no fuso do navegador, Pix/favorecido, descrição/instruções, avisos e WhatsApp atualizado. Não restaura sessão nem consulta dados privados. O contato usa `wa.me` com DDI brasileiro quando o número salvo é nacional.
+
+A gestão pede confirmação para o encerramento definitivo. Não permite reabrir envios. Abertura com prazo atingido publica CLOSED; o relógio local também deixa de apresentar envios abertos ao atingir o prazo, e a API continua sendo a autoridade. Use Atualizar condições para consultar alterações. Em conflito, recarregue/revise e confirme novamente, sem repetição automática.
+
+Participações e comprovante PNG são a próxima história, TB-US-005. Produção ainda depende dos gates operacionais.
