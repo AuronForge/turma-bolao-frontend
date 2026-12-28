@@ -53,3 +53,13 @@ A página pública exibe modalidade/concurso, apelido, preço exato, rateio, lim
 A gestão pede confirmação para o encerramento definitivo. Não permite reabrir envios. Abertura com prazo atingido publica CLOSED; o relógio local também deixa de apresentar envios abertos ao atingir o prazo, e a API continua sendo a autoridade. Use Atualizar condições para consultar alterações. Em conflito, recarregue/revise e confirme novamente, sem repetição automática.
 
 A [participação e o comprovante PNG](docs/participation.md) foram implementados na TB-US-005. Produção ainda depende dos gates operacionais.
+
+## Conferência de pagamentos (TB-US-006)
+
+Acesse Conferir pagamentos na listagem/configuração do bolão ou `/boloes/{id}/participacoes`. O painel é privado, paginado e permite buscar o identificador recebido pelo WhatsApp. Mostra dados originais, jogos, total, situação e divergência, com detalhe em `/boloes/{id}/participacoes/{receiptId}`.
+
+A confirmação exige declaração manual de recebimento integral no banco, data/hora do pagamento e revisão explícita. Divergência exige observação/conferência antes de confirmar; data posterior ao prazo exige decisão explícita de aceitação. Recusar pagamento atrasado exige motivo e confirmação do cancelamento, com eventual devolução manual. A interface geral de cancelamento continua na TB-US-007.
+
+A tela compara a revisão da consulta privada com a do bolão; paginação não mistura versões. Conflito ou resposta incerta exige recarga/revisão sem repetir a ação automaticamente. Os textos são preservados, mas declarações devem ser marcadas de novo após recarregar. CLOSED permite conferir; FINALIZED bloqueia alterações até reabertura. Não há conciliação bancária nem registro de parcial.
+
+Veja [Conferência e validação](docs/payments.md).
