@@ -1,7 +1,12 @@
 import {useEffect,useState,type FormEvent} from 'react';
 import {ApiError,post} from './api';
+import {AccessApp} from './AccessApp';
 const policy='De 8 a 64 caracteres, com pelo menos uma maiúscula, um número e um caractere especial.';
 export function App(){
+  if(['/entrar','/conta','/recuperar','/redefinir'].includes(window.location.pathname))return <AccessApp/>;
+  return <RegistrationApp/>;
+}
+function RegistrationApp(){
   const [token]=useState(()=>{const params=new URLSearchParams(window.location.hash.slice(1));const value=params.get('token');if(value)window.history.replaceState(null,'',window.location.pathname);return value;});
   const activationPage=window.location.pathname==='/ativar';
   const [name,setName]=useState(''),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[confirmation,setConfirmation]=useState('');
@@ -34,6 +39,6 @@ export function App(){
         <button className="button" disabled={busy}>{busy?'Criando conta…':'Criar minha conta'}</button><p className="fine-print">Você receberá um link para confirmar seu e-mail.</p>
       </form>:<><p className="note">O link vale por 24 horas. Se não chegar, confira a caixa de spam ou solicite outro.</p><form onSubmit={resend} className="resend"><label htmlFor="resend-email">E-mail para ativação</label><input id="resend-email" type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/><button className="button secondary" disabled={busy||seconds>0}>{busy?'Solicitando…':seconds>0?'Reenviar em '+seconds+'s':'Reenviar ativação'}</button></form>{!activationPage&&<button className="text-button" onClick={()=>{setPhase('form');setError('');}}>Voltar ao cadastro</button>}</>}
     </>}
-    <p className="privacy-note">Seus dados são usados para identificar sua conta no TurmaBolão.</p>
+    <a className="text-button" href="/entrar">Já tem conta? Entrar</a><p className="privacy-note">Seus dados são usados para identificar sua conta no TurmaBolão.</p>
   </div><footer>Feito para quem gosta de reunir a turma.</footer></section></main>;
 }

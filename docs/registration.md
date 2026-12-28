@@ -8,4 +8,4 @@ A API é relativa a /api/v1 pela mesma origem. Nenhum segredo é mantido em loca
 
 Node 24: npm ci; npm run lint; npm run typecheck; npm run test:coverage; npm run build. A cobertura exige 85% em cada métrica. npm run dev executa Vite para desenvolvimento; a integração HTTPS/API é feita pelo gateway do infra.
 
-A imagem serve o build na porta interna 3000. Para subir a solução local, usar as imagens de backend/frontend no compose.apps.yaml do infra. O fluxo de login e acesso à gestão será entregue em TB-US-002.
+A imagem serve o build na porta interna 3000. Para subir a solução local, usar as imagens de backend/frontend no compose.apps.yaml do infra. O fluxo de login, sessão e recuperação está em [TB-US-002](access.md); gestão de bolões pertence a TB-US-003.
