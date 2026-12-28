@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {ApiError,publicPoolRequest} from './api';
-type Configuration={modality:'MEGA_SENA'|'LOTOFACIL'|'QUINA';contestNumber:number;nickname?:string;description?:string;instructions?:string;drawAt:string;submissionDeadline:string;paymentDeadline:string;pricePerGameCents:string;sharingRule:'EQUAL_PER_PERSON'|'PROPORTIONAL_TO_PAID_GAMES';maxGamesPerSubmission:number;pixKey:string;pixBeneficiary:string;organizerWhatsApp:string};
+import {ParticipationForm} from './ParticipationForm';
+export type Configuration={modality:'MEGA_SENA'|'LOTOFACIL'|'QUINA';contestNumber:number;nickname?:string;description?:string;instructions?:string;drawAt:string;submissionDeadline:string;paymentDeadline:string;pricePerGameCents:string;sharingRule:'EQUAL_PER_PERSON'|'PROPORTIONAL_TO_PAID_GAMES';maxGamesPerSubmission:number;pixKey:string;pixBeneficiary:string;organizerWhatsApp:string};
 type PublicPool={publicCode:string;configuration:Configuration;entryStatus:'OPEN'|'CLOSED';acceptingSubmissions:boolean;notices:{field:string;changedAt:string;message:string}[]};
 const modalities={MEGA_SENA:'Mega-Sena',LOTOFACIL:'Lotofácil',QUINA:'Quina'};
 const localDate=(value:string)=>new Date(value).toLocaleString('pt-BR');
@@ -30,6 +31,7 @@ export function PublicPoolPage(){
    <section className="public-card"><h2>Dados para pagamento</h2><dl><div><dt>Chave Pix</dt><dd>{c.pixKey}</dd></div><div><dt>Favorecido</dt><dd>{c.pixBeneficiary}</dd></div></dl><p>O pagamento é conferido pelo organizador.</p></section>
    <section className="public-card"><h2>Fale com o organizador</h2><p>{c.organizerWhatsApp}</p>{!busy&&!error&&<a className="button secondary" href={'https://wa.me/'+contact} target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>}<p>Confira os avisos e use o contato atualizado desta página.</p></section></div>
    {c.description&&<section className="public-card public-prose"><h2>Sobre o bolão</h2><p>{c.description}</p></section>}{c.instructions&&<section className="public-card public-prose"><h2>Instruções</h2><p>{c.instructions}</p></section>}
+   <ParticipationForm key={pool.publicCode} publicCode={pool.publicCode} configuration={c} accepting={!!accepting} contactAvailable={!busy&&!error} onConditionsRefresh={()=>void load()}/>
   </>}
  </section><footer>TurmaBolão · Seu bolão, sem complicação.</footer></main>;
 }
