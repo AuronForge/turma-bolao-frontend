@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import {ApiError,request} from './api';
 import {PoolsManager} from './PoolsManager';
+import {PaymentsManager} from './PaymentsManager';
 type SessionView={organizer:{id:string;name:string;email:string};expiresAt:string;idleExpiresAt:string;csrfToken:string};
 type Screen='login'|'recover'|'reset'|'sent'|'done'|'account'|'loading';
 export function AccessApp(){
@@ -50,7 +51,7 @@ export function AccessApp(){
   }
   function logout(){void perform(async()=>{await request('DELETE','session',undefined,session!.csrfToken);setSession(null);setScreen('login');window.history.replaceState(null,'','/entrar');});}
   function refreshUsage(){const expected=sessionRef.current?.csrfToken;void request<SessionView>('GET','session').then(view=>{if(sessionRef.current?.csrfToken===expected)setSession(view);}).catch(e=>{if((e as ApiError).status===401&&sessionRef.current?.csrfToken===expected)expired();});}
-  if(screen==='account'&&session&&management)return <main className="management"><header className="management-header"><a className="brand" href="/boloes">TurmaBolão</a><nav><a href="/conta">Sua conta</a><button className="text-button" disabled={busy} onClick={logout}>{busy?'Saindo…':'Sair da conta'}</button></nav></header>{error&&<div role="alert" className="alert">{error}</div>}<PoolsManager csrf={session.csrfToken} onUnauthorized={expired} onUsage={refreshUsage}/></main>;
+  if(screen==='account'&&session&&management)return <main className="management"><header className="management-header"><a className="brand" href="/boloes">TurmaBolão</a><nav><a href="/conta">Sua conta</a><button className="text-button" disabled={busy} onClick={logout}>{busy?'Saindo…':'Sair da conta'}</button></nav></header>{error&&<div role="alert" className="alert">{error}</div>}{initialPath.split('/')[3]==='participacoes'?<PaymentsManager key={initialPath.split('/')[2]} poolId={initialPath.split('/')[2]} csrf={session.csrfToken} onUnauthorized={expired} onUsage={refreshUsage}/>:<PoolsManager csrf={session.csrfToken} onUnauthorized={expired} onUsage={refreshUsage}/>}</main>;
   const titles:Record<Screen,string>={login:'Entre na sua conta',recover:'Recupere seu acesso',reset:'Defina uma nova senha',sent:'Confira seu e-mail',done:'Senha atualizada!',account:'Sua conta',loading:'Conferindo seu acesso…'};
   return <main className="page"><section className="intro"><a className="brand" href="/"><span className="brand-mark" aria-hidden="true">✦</span><span>Turma<span>Bolão</span></span></a><div className="intro-copy"><span className="eyebrow">A turma te espera</span><h1>Seu bolão,<br/>sem complicação.</h1><p>Um lugar para reunir a turma e manter tudo organizado.</p></div></section><section className="form-panel"><div className="card"><span className="eyebrow">Seu acesso</span><h2>{titles[screen]}</h2>
     {error&&<div role="alert" className="alert">{error}</div>}

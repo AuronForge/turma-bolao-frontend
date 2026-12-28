@@ -2,14 +2,14 @@ export class ApiError extends Error {
   constructor(message:string, public fields:Record<string,string>={},public retryAfter=0,public status=0,public code=''){super(message);}
 }
 type Method='GET'|'POST'|'DELETE'|'PATCH';
-async function transport<T>(method:Method,path:string,body?:unknown,csrf?:string,tag?:string,revision?:number):Promise<{data:T;etag?:string}>{
+async function transport<T>(method:Method,path:string,body?:unknown,csrf?:string,tag?:string,revision?:number):Promise<{data:T;etag?:string;revision?:number}>{
   let response:Response;
   try{response=await fetch(path,{method,headers:{...body!==undefined?{'content-type':'application/json'}:{},...csrf?{'x-csrf-token':csrf}:{},...tag?{'if-match':tag}:{},...revision!==undefined?{'x-pool-revision':String(revision)}:{}},credentials:'same-origin',...body!==undefined?{body:JSON.stringify(body)}:{}});}
   catch{throw new ApiError('Não foi possível conectar. Confira sua conexão e tente novamente.');}
   if(response.ok&&response.status===204)return {data:undefined as T};
   const parsed=await Promise.resolve().then(()=>response.json()).catch(()=>({}));
   const data=parsed&&typeof parsed==='object'?parsed:{};
-  if(response.ok)return {data:data as T,etag:response.headers?.get('etag')??undefined};
+  if(response.ok){const revision=Number(response.headers?.get('x-pool-revision'));return {data:data as T,etag:response.headers?.get('etag')??undefined,...Number.isSafeInteger(revision)&&revision>0?{revision}:{}};}
   const fields:Record<string,string>={};
   for(const f of Array.isArray(data.fields)?data.fields:[])if(f && typeof f.path==='string' && typeof f.message==='string')fields[f.path]=f.message;
   throw new ApiError(typeof data.message==='string'?data.message:'Não foi possível concluir. Tente novamente.',fields,Number(response.headers.get('retry-after'))||0,response.status,typeof data.code==='string'?data.code:'');
@@ -43,3 +43,5 @@ export async function receiptImage(code:string,id:string,secret:string):Promise<
  if(response.headers.get('content-type')?.split(';')[0]!=='image/png')throw new ApiError('A imagem está indisponível. Seu envio continua registrado.');
  return response.blob();
 }
+
+export function participationAction<T>(poolId:string,receiptId:string,action:'contact-review'|'payment-confirmation'|'cancellation',body:unknown,revision:number,csrf:string){return transport<T>('POST','/api/v1/pools/'+encodeURIComponent(poolId)+'/participations/'+encodeURIComponent(receiptId)+'/'+action,body,csrf,undefined,revision);}
