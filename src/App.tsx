@@ -3,7 +3,7 @@ import {ApiError,post} from './api';
 import {AccessApp} from './AccessApp';
 const policy='De 8 a 64 caracteres, com pelo menos uma maiúscula, um número e um caractere especial.';
 export function App(){
-  if(['/entrar','/conta','/recuperar','/redefinir'].includes(window.location.pathname))return <AccessApp/>;
+  if(['/entrar','/conta','/recuperar','/redefinir'].includes(window.location.pathname)||window.location.pathname.startsWith('/boloes'))return <AccessApp/>;
   return <RegistrationApp/>;
 }
 function RegistrationApp(){
