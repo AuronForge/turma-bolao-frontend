@@ -52,4 +52,4 @@ A página pública exibe modalidade/concurso, apelido, preço exato, rateio, lim
 
 A gestão pede confirmação para o encerramento definitivo. Não permite reabrir envios. Abertura com prazo atingido publica CLOSED; o relógio local também deixa de apresentar envios abertos ao atingir o prazo, e a API continua sendo a autoridade. Use Atualizar condições para consultar alterações. Em conflito, recarregue/revise e confirme novamente, sem repetição automática.
 
-Participações e comprovante PNG são a próxima história, TB-US-005. Produção ainda depende dos gates operacionais.
+A [participação e o comprovante PNG](docs/participation.md) foram implementados na TB-US-005. Produção ainda depende dos gates operacionais.

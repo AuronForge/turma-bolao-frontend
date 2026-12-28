@@ -20,3 +20,26 @@ export async function post(path:string,body:unknown):Promise<void>{await request
 
 export function poolAction<T>(id:string,action:'opening'|'submission-closure',revision:number,csrf:string){return transport<T>('POST','/api/v1/pools/'+id+'/'+action,undefined,csrf,undefined,revision);}
 export async function publicPoolRequest<T>(code:string):Promise<T>{return (await transport<T>('GET','/api/v1/public/pools/'+encodeURIComponent(code))).data;}
+
+export type ParticipationBody={participant:{name:string;whatsApp:string;email:string};games:{numbers:number[]}[]};
+export async function sendParticipation<T>(code:string,key:string,secret:string,body:ParticipationBody){
+ let response:Response;
+ try{response=await fetch('/api/v1/public/pools/'+encodeURIComponent(code)+'/participations',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json','idempotency-key':key,'x-receipt-secret':secret},body:JSON.stringify(body)});}catch{throw new ApiError('A conexão falhou. Use a recuperação nesta aba para consultar ou concluir o mesmo envio.');}
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw responseFailure(response,data);
+ if(!data||typeof data!=='object'||typeof data.id!=='string'||typeof data.totalCents!=='string'||!Array.isArray(data.games)||!data.participant||!data.poolSnapshot)throw new ApiError('Não foi possível confirmar a resposta. Use a recuperação nesta aba para consultar o mesmo envio.');
+ return data as T;
+}
+function responseFailure(response:Response,raw:unknown){
+ const data=raw&&typeof raw==='object'?raw as Record<string,unknown>:{};
+ const fields:Record<string,string>={};
+ for(const value of Array.isArray(data.fields)?data.fields:[])if(value&&typeof value.path==='string'&&typeof value.message==='string')fields[value.path]=value.message;
+ return new ApiError(typeof data.message==='string'?data.message:'Não foi possível concluir. Tente novamente.',fields,Number(response.headers.get('retry-after'))||0,response.status,typeof data.code==='string'?data.code:'');
+}
+export async function receiptImage(code:string,id:string,secret:string):Promise<Blob>{
+ let response:Response;
+ try{response=await fetch('/api/v1/public/pools/'+encodeURIComponent(code)+'/receipts/'+encodeURIComponent(id)+'/image',{method:'POST',credentials:'same-origin',headers:{'x-receipt-secret':secret}});}catch{throw new ApiError('O envio está registrado. Não foi possível conectar para gerar a imagem.');}
+ if(!response.ok)throw responseFailure(response,await response.json().catch(()=>({})));
+ if(response.headers.get('content-type')?.split(';')[0]!=='image/png')throw new ApiError('A imagem está indisponível. Seu envio continua registrado.');
+ return response.blob();
+}
