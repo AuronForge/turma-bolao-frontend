@@ -58,8 +58,12 @@ A [participação e o comprovante PNG](docs/participation.md) foram implementado
 
 Acesse Conferir pagamentos na listagem/configuração do bolão ou `/boloes/{id}/participacoes`. O painel é privado, paginado e permite buscar o identificador recebido pelo WhatsApp. Mostra dados originais, jogos, total, situação e divergência, com detalhe em `/boloes/{id}/participacoes/{receiptId}`.
 
-A confirmação exige declaração manual de recebimento integral no banco, data/hora do pagamento e revisão explícita. Divergência exige observação/conferência antes de confirmar; data posterior ao prazo exige decisão explícita de aceitação. Recusar pagamento atrasado exige motivo e confirmação do cancelamento, com eventual devolução manual. A interface geral de cancelamento continua na TB-US-007.
+A confirmação exige declaração manual de recebimento integral no banco, data/hora do pagamento e revisão explícita. Divergência exige observação/conferência antes de confirmar; data posterior ao prazo exige decisão explícita de aceitação. Recusar pagamento atrasado exige motivo e confirmação do cancelamento, com eventual devolução manual. A interface geral de cancelamento é descrita na [TB-US-007](docs/cancellation.md).
 
 A tela compara a revisão da consulta privada com a do bolão; paginação não mistura versões. Conflito ou resposta incerta exige recarga/revisão sem repetir a ação automaticamente. Os textos são preservados, mas declarações devem ser marcadas de novo após recarregar. CLOSED permite conferir; FINALIZED bloqueia alterações até reabertura. Não há conciliação bancária nem registro de parcial.
 
 Veja [Conferência e validação](docs/payments.md).
+
+## Cancelamento geral (TB-US-007)
+
+No detalhe do comprovante, Cancelar comprovante permite cancelar pendentes ou confirmados com motivo obrigatório, declaração e revisão antes do POST. Funciona após encerrar envios enquanto a conferência estiver aberta. Conflito/resposta incerta exige recarregar e revisar; a declaração é limpa e o motivo é preservado. O comprovante original e os demais envios permanecem, com devolução manual. Veja [Cancelamento e validação](docs/cancellation.md).
