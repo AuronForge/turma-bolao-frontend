@@ -67,3 +67,7 @@ Veja [Conferência e validação](docs/payments.md).
 ## Cancelamento geral (TB-US-007)
 
 No detalhe do comprovante, Cancelar comprovante permite cancelar pendentes ou confirmados com motivo obrigatório, declaração e revisão antes do POST. Funciona após encerrar envios enquanto a conferência estiver aberta. Conflito/resposta incerta exige recarregar e revisar; a declaração é limpa e o motivo é preservado. O comprovante original e os demais envios permanecem, com devolução manual. Veja [Cancelamento e validação](docs/cancellation.md).
+
+## Conferência e composição (TB-US-008)
+
+Acesse Conferência e composição pela configuração do bolão ou pelo painel de pagamentos. A tela lista pendências, exige encerrar envios e revisar antes de finalizar e permite consultar versões congeladas com seus participantes, comprovantes e jogos. Reabrir exige revisão explícita, invalida a apuração vigente e mantém os envios encerrados. Conflito/resposta incerta exige recarga e nova declaração, sem repetição automática. Veja [Fluxo e validação](docs/conference.md). Apuração financeira permanece na TB-US-009.
