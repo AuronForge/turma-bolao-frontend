@@ -46,3 +46,4 @@ export async function receiptImage(code:string,id:string,secret:string):Promise<
 
 export function participationAction<T>(poolId:string,receiptId:string,action:'contact-review'|'payment-confirmation'|'cancellation',body:unknown,revision:number,csrf:string){return transport<T>('POST','/api/v1/pools/'+encodeURIComponent(poolId)+'/participations/'+encodeURIComponent(receiptId)+'/'+action,body,csrf,undefined,revision);}
 export function conferenceAction<T>(poolId:string,action:'finalizations'|'reopening',revision:number,csrf:string){return transport<T>('POST','/api/v1/pools/'+encodeURIComponent(poolId)+'/conference/'+action,undefined,csrf,undefined,revision);}
+export function createApportionment<T>(poolId:string,body:unknown,revision:number,csrf:string){return transport<T>('POST','/api/v1/pools/'+encodeURIComponent(poolId)+'/apportionments',body,csrf,undefined,revision);}
