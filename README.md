@@ -70,4 +70,8 @@ No detalhe do comprovante, Cancelar comprovante permite cancelar pendentes ou co
 
 ## Conferência e composição (TB-US-008)
 
-Acesse Conferência e composição pela configuração do bolão ou pelo painel de pagamentos. A tela lista pendências, exige encerrar envios e revisar antes de finalizar e permite consultar versões congeladas com seus participantes, comprovantes e jogos. Reabrir exige revisão explícita, invalida a apuração vigente e mantém os envios encerrados. Conflito/resposta incerta exige recarga e nova declaração, sem repetição automática. Veja [Fluxo e validação](docs/conference.md). Apuração financeira permanece na TB-US-009.
+Acesse Conferência e composição pela configuração do bolão ou pelo painel de pagamentos. A tela lista pendências, exige encerrar envios e revisar antes de finalizar e permite consultar versões congeladas com seus participantes, comprovantes e jogos. Reabrir exige revisão explícita, invalida a apuração vigente e mantém os envios encerrados. Conflito/resposta incerta exige recarga e nova declaração, sem repetição automática. Veja [Fluxo e validação](docs/conference.md). Apuração financeira está implementada na TB-US-009.
+
+## Apuração e rateio (TB-US-009)
+
+[Resultado manual, demonstrativo e histórico](docs/apportionments.md) completam as três operações restantes do domínio. Cálculo exato sobre a composição vigente, correções preservadas e invalidação por reabertura; pagamentos e comunicação manuais.

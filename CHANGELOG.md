@@ -15,3 +15,9 @@
 - Configurações básicas de Git e editor.
 - Orientações de contribuição e modelo de pull request.
 - Branches `main` e `develop`.
+
+## TB-US-009 — Apuração e rateio
+
+- Resultado e classificação nas três modalidades; centavos exatos, pesos, parcelas e resíduo.
+- Histórico preservado nas correções e invalidação por reabertura.
+- Validações, isolamento, revisão observada e testes de regressão.

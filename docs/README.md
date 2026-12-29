@@ -7,3 +7,7 @@ Solução iniciada do zero, com repositórios separados de backend, frontend, in
 [Login, sessão e recuperação — TB-US-002](access.md) também estão implementados. Gestão de bolões pertence às próximas histórias. A imagem local e o pipeline de qualidade não publicam ambientes.
 
 - [Meus bolões — TB-US-003](pools.md): listagem, configuração, histórico e revisão após conflitos.
+
+## Apuração e rateio (TB-US-009)
+
+[Resultado manual, demonstrativo e histórico](apportionments.md) completam as três operações restantes do domínio. Cálculo exato sobre a composição vigente, correções preservadas e invalidação por reabertura; pagamentos e comunicação manuais.
