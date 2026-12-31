@@ -11,3 +11,7 @@ Solução iniciada do zero, com repositórios separados de backend, frontend, in
 ## Apuração e rateio (TB-US-009)
 
 [Resultado manual, demonstrativo e histórico](apportionments.md) completam as três operações restantes do domínio. Cálculo exato sobre a composição vigente, correções preservadas e invalidação por reabertura; pagamentos e comunicação manuais.
+
+## Vercel e backend em Docker (TB-EN-006)
+
+[Publicação do frontend e integração com a API](vercel.md): prévia inicial, configuração de origem, limites de publicação e operação com Docker/Cloudflare/Brevo.
